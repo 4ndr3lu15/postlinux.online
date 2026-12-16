@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en" data-paper="obsidian" data-family="waves" data-motion="fluid" data-stage="signin" data-input="pointer">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Post Linux Online</title>
+  <meta name="description" content="Live web demo of Post Linux and Monolito Shell — eight living GPU themes, unified chromeless dock, Control Center, and Shell Settings.">
+  <meta name="generator" content="Bureau (Monolito)">
+  <meta property="og:title" content="Post Linux Online">
+  <meta property="og:description" content="Live web demo of Post Linux and Monolito Shell — eight living GPU themes, unified chromeless dock, Control Center, and Shell Settings.">
+  <link rel="canonical" href="https://postlinux.online/">
+  <script>
+    (() => {
+      const r = document.documentElement;
+      const valid = ["guava", "porcelain", "iris", "obsidian", "solar-spray", "neon-concrete", "vellum-cream", "slate-chalk"];
+      const fam = {
+        guava: "waves", porcelain: "waves", iris: "waves", obsidian: "waves",
+        "solar-spray": "graffiti", "neon-concrete": "graffiti",
+        "vellum-cream": "paper", "slate-chalk": "paper"
+      };
+      let p = "";
+      try { p = localStorage.getItem("postlinux-paper") || ""; } catch (e) {}
+      if (!valid.includes(p)) p = matchMedia("(prefers-color-scheme: light)").matches ? "guava" : "obsidian";
+      r.dataset.paper = p;
+      r.dataset.family = fam[p] || "waves";
+      let m = "";
+      try { m = localStorage.getItem("postlinux-motion") || ""; } catch (e) {}
+      if (!["fluid", "reduced", "still"].includes(m)) {
+        m = matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "fluid";
+      }
+      r.dataset.motion = m;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Red+Hat+Display:wght@400;500;600;700&family=Reddit+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="./style.css?v=607d86c3b4">
+  <script type="module" src="./assets/postlinux.js?v=925f040f19"></script>
+</head>
+<body class="pages page-index">
+  <div class="papers-bg" aria-hidden="true">
+    <img class="paper-layer" data-for="guava" src="./assets/papers/guava.svg" alt="">
+    <img class="paper-layer" data-for="porcelain" src="./assets/papers/porcelain.svg" alt="">
+    <img class="paper-layer" data-for="iris" src="./assets/papers/iris.svg" alt="">
+    <img class="paper-layer" data-for="obsidian" src="./assets/papers/obsidian.svg" alt="">
+    <img class="paper-layer" data-for="solar-spray" src="./assets/papers/solar-spray.webp" alt="">
+    <img class="paper-layer" data-for="neon-concrete" src="./assets/papers/neon-concrete.webp" alt="">
+    <img class="paper-layer" data-for="vellum-cream" src="./assets/papers/vellum-cream.webp" alt="">
+    <img class="paper-layer" data-for="slate-chalk" src="./assets/papers/slate-chalk.webp" alt="">
+    <canvas class="waves-canvas" data-waves-canvas></canvas>
+  </div>
+  <section class="os-stage" data-for-stage="signin" aria-label="Post Linux sign-in screen">
+  <div class="signin-luminance" aria-hidden="true"></div>
+  <div class="signin-top">
+    <div class="signin-id">
+      <svg viewBox="0 0 21 21" fill="none" aria-hidden="true"><path d="M2.625 10.5L8.75 4.375H12.25L6.125 10.5L12.25 16.625H8.75L2.625 10.5ZM9.625 10.5L15.75 4.375H18.375L12.25 10.5L18.375 16.625H15.75L9.625 10.5Z" fill="currentColor"/></svg>
+      <span>POST LINUX OS</span>
+    </div>
+    <div class="signin-clock" data-clock>13:17</div>
+    <div class="signin-date" data-date>Wednesday, December 16</div>
+  </div>
+  <form class="signin-card" data-signin-form data-signin-box>
+    <div class="account-badge" aria-hidden="true">
+      <svg viewBox="0 0 29 29" fill="none"><path d="M5.8 24.167v-1.33a6.04 6.04 0 0 1 6.042-6.041h5.316a6.04 6.04 0 0 1 6.042 6.042v1.329M14.5 4.592a4.35 4.35 0 1 0 0 8.7 4.35 4.35 0 0 0 0-8.7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h1 class="signin-name">guest</h1>
+    <p class="signin-sub" data-signin-sub>Sign in to Shell</p>
+    <div class="pw-wrap">
+      <svg viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M5.667 7.083V4.958a2.833 2.833 0 1 1 5.666 0v2.125M8.5 9.917v2.125M4.25 7.083h8.5c.782 0 1.417.635 1.417 1.417v4.958c0 .783-.635 1.417-1.417 1.417h-8.5a1.417 1.417 0 0 1-1.417-1.417V8.5c0-.782.635-1.417 1.417-1.417Z" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <input type="password" placeholder="Password" autocomplete="off" data-pw-input aria-label="Password">
+      <button type="button" class="pw-eye" data-pw-eye aria-label="Show password">
+        <svg viewBox="0 0 19 19" fill="none"><path d="M1.583 9.5S4.75 5.304 9.5 5.304 17.417 9.5 17.417 9.5 14.25 13.696 9.5 13.696 1.583 9.5 1.583 9.5ZM9.5 7.52a1.98 1.98 0 1 0 0 3.96 1.98 1.98 0 0 0 0-3.96Z" stroke="currentColor" stroke-width="1.23" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <button type="submit" class="signin-submit">Sign in <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11.25M9.75 13.5 14.25 9 9.75 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="signin-hint" data-signin-hint>Press Enter or click Sign in · password: guest</p>
+  </form>
+  <div class="signin-popover signin-themes" data-signin-popover="themes" hidden role="radiogroup" aria-label="Shell theme">
+    <span class="pop-kicker">Theme · 8 in 3 families</span>
+    <div class="pop-theme-grid">
+      <button type="button" class="paper-chip" role="radio" data-pick-paper="guava" aria-checked="false"><i class="dot dot-guava"></i>Guava</button>
+      <button type="button" class="paper-chip" role="radio" data-pick-paper="porcelain" aria-checked="false"><i class="dot dot-porcelain"></i>Porcelain</button>
+      <button type="button" class="paper-chip" role="radio" data-pick-paper="iris" aria-checked="false"><i class="dot dot-iris"></i>Electric Iris</button>
+      <button type="button" class="paper-chip" role="radio" data-pick-paper="obsidian" aria-checked="false"><i class="dot dot-obsidian"></i>Obsidian</button>
+      <button type="button" class="paper-chip" role="radio" data-pick-paper="solar-spray" aria-checked="false"><i class="dot dot-solar-spray"></i>Solar Spray</button>
+      <button type="button" class="paper-chip" role="radio" data-pick-paper="neon-concrete" aria-checked="false"><i class="dot dot-neon-concrete"></i>Neon Concrete</button>
+      <button type="button" class="paper-chip" role="radio" data-pick-paper="vellum-cream" aria-checked="false"><i class="dot dot-vellum-cream"></i>Vellum Cream</button>
+      <button type="button" class="paper-chip" role="radio" data-pick-paper="slate-chalk" aria-checked="false"><i class="dot dot-slate-chalk"></i>Slate Chalk</button>
+    </div>
+  </div>
+  <div class="signin-popover signin-sessions" data-signin-popover="sessions" hidden role="listbox" aria-label="Wayland session">
+    <button type="button" class="pop-row" data-pick-session="Monolito Shell" aria-selected="true"><span>Monolito Shell</span><small>Wayland · Default</small></button>
+    <button type="button" class="pop-row" data-pick-session="GNOME (SABOR)" aria-selected="false"><span>GNOME</span><small>Form style</small></button>
+    <button type="button" class="pop-row" data-pick-session="Hyprland (SABOR)" aria-selected="false"><span>Hyprland</span><small>Form style</small></button>
+    <button type="button" class="pop-row" data-pick-session="Plasma (SABOR)" aria-selected="false"><span>KDE Plasma</span><small>Form style</small></button>
+  </div>
+  <div class="signin-left">
+    <button type="button" class="corner-btn" data-access-btn title="Cycle motion" aria-label="Cycle motion">
+      <svg viewBox="0 0 18 18" fill="none"><path d="M3 6l6 1.5L15 6M9 7.5v3l-3 5.25M9 10.5l3 5.25M9 2.025a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="corner-btn" data-signin-theme-btn title="Switch theme" aria-label="Switch theme">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="session-pill" data-session-btn aria-haspopup="listbox">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span data-session-label>Monolito Shell</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="signin-right" aria-hidden="true">
+    <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M2.125 6.375a9.9 9.9 0 0 1 12.75 0M4.25 9.208a6.4 6.4 0 0 1 8.5 0M6.375 12.042a3.1 3.1 0 0 1 4.25 0M8.5 14.167h.007" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="signin-mini-clock" data-clock>13:17</span>
+  </div>
+</section>
+<section class="os-stage" data-for-stage="desktop" aria-label="Monolito Shell desktop">
+  <div class="ambient-clock" data-ambient-clock>
+    <div class="ambient-time" data-clock>13:17</div>
+    <div class="ambient-date" data-date>Wednesday, December 16</div>
+    <div class="ambient-meta"><span data-theme-upper>OBSIDIAN</span> · POST LINUX OS</div>
+  </div>
+  <div class="desktop-stage" data-desktop-stage>
+    <!-- Windows (rounded 16px Shell frames with accent focus ring) -->
+    <article class="shell-window" data-window="notes" data-ws="1" hidden>
+      <div class="win-bar">
+        <div class="win-title"><strong>Notes</strong><small>Post Linux &amp; Shell</small></div>
+        <button type="button" class="win-close" aria-label="Close">✕</button>
+      </div>
+      <div class="hairline" aria-hidden="true"></div>
+      <div class="win-body">
+        <div class="notes-tabs" role="tablist">
+          <button type="button" role="tab" data-note-tab="soul" aria-selected="true">Soul</button>
+          <button type="button" role="tab" data-note-tab="shell" aria-selected="false">Shell</button>
+          <button type="button" role="tab" data-note-tab="themes" aria-selected="false">Themes &amp; SABOR</button>
+          <button type="button" role="tab" data-note-tab="stick" aria-selected="false">Stick</button>
+          <button type="button" role="tab" data-note-tab="scratch" aria-selected="false">Scratchpad</button>
+        </div>
+        <div class="note-doc" data-note-doc="soul">
+          <span class="note-badge">Coming soon · Monolito OS</span>
+          <h2>Post Linux</h2>
+          <p>Monolito as an operating system: a stick you put in a computer, and the computer becomes Monolito.</p>
+          <blockquote>“The post Linux, the Linux for the era of the end of history, of post-truth and postmodernism.”</blockquote>
+          <p>Whole, quiet, one’s own. Built on NixOS so every release is one atomic build and the previous system stays one restart away. You are running Monolito Shell’s real GPU wallpaper shaders (<code>waves.glsl</code> and <code>walls.glsl</code>) live in WebGL — move your pointer or click the bare desktop.</p>
+        </div>
+        <div class="note-doc" data-note-doc="shell" hidden>
+          <h2>Monolito Shell</h2>
+          <p>A pure-Rust Wayland compositor on Smithay, drawing the desktop like a game from SABOR’s desktop Form — and now drawing its own apps directly over Shell’s UI protocol.</p>
+          <ul class="note-list">
+            <li><strong>One unified chromeless dock:</strong> Monolito obelisk, Command Palette, Board (λ), abstract workspace sigils, pinned tools (CLI, Money), MINITRON with living balloons, Input Mode nexus, Sound &amp; Media mixer, Vitals, Network, mono clock, and Leave.</li>
+            <li><strong>Ambient desktop:</strong> top-left display clock on an empty desktop, 16 px rounded windows with soft shadows and focus rings, floating System OSD, and four custom theme-aware pointer styles.</li>
+            <li><strong>One Form:</strong> GNOME, Plasma, Hyprland, and Monolito Shell live as styles of the same SABOR description.</li>
+          </ul>
+        </div>
+        <div class="note-doc" data-note-doc="themes" hidden>
+          <h2>Eight living themes, three families</h2>
+          <p>Every theme carries its own GPU shader world, colour tokens, and typography:</p>
+          <ul class="note-list">
+            <li><strong>Waves</strong> (Red Hat Display · Commissioner · Reddit Mono): Guava, Porcelain, Electric Iris, and Obsidian — silk caustics, contact shadows, and celestial micro-motes.</li>
+            <li><strong>Graffiti</strong> (Syne · Space Grotesk · JetBrains Mono): Solar Spray and Neon Concrete — poured concrete under raking light, wet-paint ribbons, drips, and stencil marks.</li>
+            <li><strong>Math Paper</strong> (Newsreader · Commissioner · IBM Plex Mono): Vellum Cream and Slate Chalk — squared sheets with a turning unit circle, sine &amp; cosine curves, compass bisector, magnetic vector field, and golden spiral.</li>
+            <li><strong>Theme Studio:</strong> six gallery presets (Bioluminescent Reef, Cyber Sakura, Kyoto Ink, Solaris Gold, Brutalist Vermilion, Arctic Glass) tuning the live GPU shaders.</li>
+          </ul>
+        </div>
+        <div class="note-doc" data-note-doc="stick" hidden>
+          <span class="note-badge">Running on Obelisco &amp; Tijolo</span>
+          <h2>The public stick</h2>
+          <ul class="note-list">
+            <li><strong>What it is:</strong> Monolito’s apps and Shell shipped together on an offline UEFI stick, creating your first account at first boot.</li>
+            <li><strong>What it is not:</strong> Not a public download yet — deciding the apps’ license comes first.</li>
+            <li><strong>Not carrying private data:</strong> No personal notes, keys, or dotfiles leave André’s machines.</li>
+          </ul>
+        </div>
+        <div class="note-doc" data-note-doc="scratch" hidden>
+          <h2>Scratchpad</h2>
+          <p>Saved locally in your browser.</p>
+          <textarea class="scratch-area" data-scratch placeholder="Write a note inside Post Linux…"></textarea>
+        </div>
+      </div>
+    </article>
+    <article class="shell-window" data-window="cli" data-ws="1" hidden>
+      <div class="win-bar">
+        <div class="win-title"><strong>CLI</strong><small>guest@postlinux</small></div>
+        <button type="button" class="win-close" aria-label="Close">✕</button>
+      </div>
+      <div class="hairline" aria-hidden="true"></div>
+      <div class="win-body">
+        <pre class="term-out" data-term-out>Post Linux OS · Monolito Shell (web preview)
+Type 'help', 'neofetch', 'theme neon-concrete', or 'studio cyber-sakura'.</pre>
+        <div class="hairline" aria-hidden="true"></div>
+        <form class="term-form" data-term-form>
+          <span class="term-prompt">guest@postlinux:~$</span>
+          <input class="term-input" type="text" autocomplete="off" spellcheck="false" data-term-input aria-label="CLI command">
+        </form>
+      </div>
+    </article>
+    <article class="shell-window" data-window="money" data-ws="1" hidden>
+      <div class="win-bar">
+        <div class="win-title"><strong>Money</strong><small>Wallet · Demo glance</small></div>
+        <button type="button" class="win-close" aria-label="Close">✕</button>
+      </div>
+      <div class="hairline" aria-hidden="true"></div>
+      <div class="win-body">
+        <div class="money-hero">
+          <div>
+            <span class="pane-label">Safe to spend · Demo</span>
+            <div class="money-amount">$2,480.00</div>
+            <p class="money-sub">Local-first personal ledger · zero cloud sync</p>
+          </div>
+          <span class="note-badge">+14% this month</span>
+        </div>
+        <div class="money-bars" aria-hidden="true">
+          <div class="mbar"><span style="height:44%"></span><small>Mon</small></div>
+          <div class="mbar"><span style="height:68%"></span><small>Tue</small></div>
+          <div class="mbar"><span style="height:32%"></span><small>Wed</small></div>
+          <div class="mbar"><span style="height:82%"></span><small>Thu</small></div>
+          <div class="mbar"><span style="height:56%"></span><small>Fri</small></div>
+          <div class="mbar"><span style="height:90%"></span><small>Sat</small></div>
+          <div class="mbar"><span style="height:60%"></span><small>Sun</small></div>
+        </div>
+        <div class="files-list">
+          <div class="file-row static"><div><b>NixOS Hardware Fund</b><span>Savings envelope</span></div><small>$1,200.00</small></div>
+          <div class="file-row static"><div><b>OpenRouter Quota</b><span>AI harness budget</span></div><small>-$18.40</small></div>
+          <div class="file-row static"><div><b>Mullvad VPN</b><span>Privacy tunnel</span></div><small>-$5.50</small></div>
+        </div>
+      </div>
+    </article>
+    <article class="shell-window" data-window="board" data-ws="1" hidden>
+      <div class="win-bar">
+        <div class="win-title"><strong>Board</strong><small>λ · Sugar Syntax</small></div>
+        <button type="button" class="win-close" aria-label="Close">✕</button>
+      </div>
+      <div class="hairline" aria-hidden="true"></div>
+      <div class="win-body">
+        <div class="board-head">
+          <p class="board-lead">Visual pieces of Monolito’s Sugar Syntax — click a universe to inspect its Form.</p>
+          <div class="notes-tabs" role="tablist">
+            <button type="button" role="tab" data-board-scene="arrows" aria-selected="true">Arrows</button>
+            <button type="button" role="tab" data-board-scene="sabor" aria-selected="false">SABOR Form</button>
+            <button type="button" role="tab" data-board-scene="lambda" aria-selected="false">λ Reduce</button>
+          </div>
+        </div>
+        <div class="board-stage" data-board-stage>
+          <svg viewBox="0 0 540 190" fill="none" class="board-svg" data-board-svg></svg>
+        </div>
+        <div class="board-caption" data-board-caption>A → B → C : composition of morphisms in the desktop Form.</div>
+      </div>
+    </article>
+    <article class="shell-window" data-window="files" data-ws="1" hidden>
+      <div class="win-bar">
+        <div class="win-title"><strong>Objects</strong><small>/home/guest/Monolito</small></div>
+        <button type="button" class="win-close" aria-label="Close">✕</button>
+      </div>
+      <div class="hairline" aria-hidden="true"></div>
+      <div class="win-body">
+        <div class="files-path">/home/guest/Monolito</div>
+        <div class="files-list">
+          <button type="button" class="file-row" data-open-note="soul"><div><b>PostLinux/SOUL.md</b><span>Whole, quiet, one’s own</span></div><small>Open in Notes</small></button>
+          <button type="button" class="file-row" data-open-note="shell"><div><b>Shell/SOUL.md</b><span>Pure-Rust Wayland compositor drawn like a game</span></div><small>Open in Notes</small></button>
+          <button type="button" class="file-row" data-open-note="themes"><div><b>Shell/SABOR.md</b><span>Eight themes, three families &amp; Theme Studio</span></div><small>Open in Notes</small></button>
+          <button type="button" class="file-row" data-open-note="stick"><div><b>PostLinux/COMING_SOON.md</b><span>Offline UEFI stick &amp; NixOS release</span></div><small>Open in Notes</small></button>
+          <button type="button" class="file-row" data-open-note="scratch"><div><b>Notes/scratchpad.md</b><span>Editable local note</span></div><small>Open in Notes</small></button>
+        </div>
+      </div>
+    </article>
+    <article class="shell-window" data-window="web" data-ws="1" hidden>
+      <div class="win-bar">
+        <div class="win-title"><strong>Web</strong><small>Monolito places</small></div>
+        <button type="button" class="win-close" aria-label="Close">✕</button>
+      </div>
+      <div class="hairline" aria-hidden="true"></div>
+      <div class="win-body">
+        <div class="web-grid">
+          <a class="web-card" href="https://postlinux.org" target="_blank" rel="noopener noreferrer"><strong>Post Linux <span>↗</span></strong><span>Main presentation page</span><small>postlinux.org</small></a>
+          <a class="web-card" href="https://postlinux.com" target="_blank" rel="noopener noreferrer"><strong>Communication <span>↗</span></strong><span>Post Linux communication · soon</span><small>postlinux.com</small></a>
+          <a class="web-card" href="https://monolito.dev" target="_blank" rel="noopener noreferrer"><strong>Monolito <span>↗</span></strong><span>The landing planet, crane &amp; MINITRON</span><small>monolito.dev</small></a>
+          <a class="web-card" href="https://andreluis.link" target="_blank" rel="noopener noreferrer"><strong>André Luís <span>↗</span></strong><span>Mathematician Poet · bubbles &amp; head</span><small>andreluis.link</small></a>
+          <a class="web-card" href="https://cachopa.blog" target="_blank" rel="noopener noreferrer"><strong>blog <span>↗</span></strong><span>What is being built and thought</span><small>cachopa.blog</small></a>
+          <a class="web-card" href="https://soccery.online" target="_blank" rel="noopener noreferrer"><strong>Soccery <span>↗</span></strong><span>11-a-side touchline football in Godot</span><small>soccery.online</small></a>
+        </div>
+      </div>
+    </article>
+    <!-- Frosted Panes (rising above the unified dock, matching Shell's exact layouts) -->
+    <div class="shell-pane pane-apps-box" data-pane="apps" hidden>
+      <div class="pane-head">
+        <div class="pane-brand">
+          <svg class="pane-obelisk" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L9 6.5L7.5 21.5H16.5L15 6.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>Monolito</strong>
+        </div>
+        <button type="button" class="pane-close" aria-label="Close">✕</button>
+      </div>
+      <div class="apps-toolbar">
+        <div class="apps-search-box">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" placeholder="Search apps" data-apps-filter aria-label="Filter apps">
+        </div>
+        <div class="apps-tabs" role="tablist">
+          <button type="button" role="tab" data-apps-tab="all" aria-selected="true">All</button>
+          <button type="button" role="tab" data-apps-tab="workshop" aria-selected="false">Workshop</button>
+        </div>
+      </div>
+      <div class="apps-grid" data-apps-grid></div>
+    </div>
+    <div class="shell-pane pane-search-box" data-pane="search" hidden>
+      <div class="palette-top">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input class="pane-search-input" type="search" placeholder="Search objects, sessions, or commands…" aria-label="Search Monolito">
+        <kbd class="kbd-chip">Esc</kbd>
+      </div>
+      <div class="hairline" aria-hidden="true"></div>
+      <div class="palette-shortcuts" data-palette-shortcuts>
+        <button type="button" class="shortcut-tile" data-launch-win="files"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" stroke="currentColor" stroke-width="1.6"/></svg></span><b>Objects</b></button>
+        <button type="button" class="shortcut-tile" data-launch-pane="audio"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 10v4M7 7v10M12 4v16M17 7v10M21 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><b>Music Player</b></button>
+        <button type="button" class="shortcut-tile" data-launch-win="money"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Money</b></button>
+        <button type="button" class="shortcut-tile" data-launch-win="board"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4.2C8.8 4.2 9.9 5.6 11.4 9.2L16.3 19.2C16.9 20.3 17.7 20.5 18.8 20.0M11.6 10.6L6.0 20.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Board</b></button>
+        <button type="button" class="shortcut-tile" data-launch-win="cli"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m7 11 2-2-2-2M11 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect width="18" height="18" x="3" y="3" rx="2" stroke="currentColor" stroke-width="1.6"/></svg></span><b>CLI</b></button>
+        <button type="button" class="shortcut-tile" data-launch-win="web"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="m16 8-2 6-6 2 2-6 6-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><b>Web</b></button>
+        <button type="button" class="shortcut-tile" data-launch-win="notes"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><b>Notes</b></button>
+        <button type="button" class="shortcut-tile" data-launch-pane="settings"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><b>Settings</b></button>
+      </div>
+      <div class="palette-section-label" data-palette-label>COMMANDS</div>
+      <div class="pane-search-results" data-search-results></div>
+      <div class="hairline" aria-hidden="true"></div>
+      <div class="palette-foot">
+        <span class="palette-mode" data-palette-mode>POINTER</span>
+        <span class="palette-keys"><kbd class="kbd-chip">Enter</kbd> Open <kbd class="kbd-chip">Esc</kbd> Close</span>
+      </div>
+    </div>
+    <div class="shell-pane pane-control-box" data-pane="control" hidden>
+      <div class="pane-head">
+        <strong>Control center</strong>
+        <button type="button" class="pane-close" aria-label="Close">✕</button>
+      </div>
+      <div class="control-cols">
+        <div class="control-feed">
+          <span class="pane-label">NOTIFICATIONS</span>
+          <div class="feed-list" data-feed-list>
+            <div class="feed-empty">
+              <b>All quiet</b>
+              <p>MINITRON’s jobs, gamepads and the desktop’s news land here.</p>
+            </div>
+          </div>
+        </div>
+        <div class="control-right">
+          <div>
+            <span class="pane-label">INPUT MODE</span>
+            <div class="seg-3" role="radiogroup" aria-label="Input mode">
+              <button type="button" role="radio" data-pick-input="pointer" aria-checked="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Pointer
+              </button>
+              <button type="button" role="radio" data-pick-input="keyboard" aria-checked="false">
+                <svg viewBox="0 0 24 24" fill="none"><rect width="20" height="16" x="2" y="4" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                Keyboard
+              </button>
+              <button type="button" role="radio" data-pick-input="gamepad" aria-checked="false">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.42.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5Z" stroke="currentColor" stroke-width="1.6"/><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                Gamepad
+              </button>
+            </div>
+          </div>
+          <div class="quick-tiles">
+            <button type="button" class="qtile active" data-qtile="wifi">
+              <span class="qtile-icon"><svg viewBox="0 0 17 17" fill="none"><path d="M2.125 6.375a9.9 9.9 0 0 1 12.75 0M4.25 9.208a6.4 6.4 0 0 1 8.5 0M6.375 12.042a3.1 3.1 0 0 1 4.25 0M8.5 14.167h.007" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+              <span><b>Wi-Fi</b><small data-wifi-state>Connected</small></span>
+            </button>
+            <button type="button" class="qtile active" data-qtile="sound">
+              <span class="qtile-icon"><svg viewBox="0 0 17 17" fill="none"><path d="M10.625 6.375a3 3 0 0 1 0 4.25M12.042 4.958a5 5 0 0 1 0 7.084M2.833 7.083v2.834h2.834L8.5 12.75v-8.5L5.667 7.083H2.833Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><b>Sound</b><small data-sound-state>64%</small></span>
+            </button>
+            <button type="button" class="qtile active" data-qtile="motion">
+              <span class="qtile-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 10v4M7 7v10M12 4v16M17 7v10M21 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span><b>Motion</b><small data-motion-state>Fluid</small></span>
+            </button>
+            <button type="button" class="qtile" data-qtile="twin">
+              <span class="qtile-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span><b data-twin-label>Light</b><small data-twin-target>To Porcelain</small></span>
+            </button>
+          </div>
+          <div>
+            <span class="pane-label">THEME · <span data-family-label>WAVES</span></span>
+            <div class="theme-grid-8" role="radiogroup" aria-label="Shell themes">
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="guava" aria-checked="false"><img src="assets/papers/guava.svg" alt=""><span>Guava</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="porcelain" aria-checked="false"><img src="assets/papers/porcelain.svg" alt=""><span>Porcelain</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="iris" aria-checked="false"><img src="assets/papers/iris.svg" alt=""><span>Electric Iris</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="obsidian" aria-checked="false"><img src="assets/papers/obsidian.svg" alt=""><span>Obsidian</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="solar-spray" aria-checked="false"><img src="assets/papers/solar-spray.webp" alt=""><span>Solar Spray</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="neon-concrete" aria-checked="false"><img src="assets/papers/neon-concrete.webp" alt=""><span>Neon Concrete</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="vellum-cream" aria-checked="false"><img src="assets/papers/vellum-cream.webp" alt=""><span>Vellum Cream</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="slate-chalk" aria-checked="false"><img src="assets/papers/slate-chalk.webp" alt=""><span>Slate Chalk</span></button>
+            </div>
+          </div>
+          <div class="control-foot">
+            <button type="button" class="cfoot-btn" data-launch-pane="vitals">Activity</button>
+            <button type="button" class="cfoot-btn" data-launch-pane="audio">Audio</button>
+            <button type="button" class="cfoot-btn" data-launch-pane="settings">Settings</button>
+            <button type="button" class="cfoot-btn" data-launch-pane="power">Leave</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shell-pane pane-settings-box" data-pane="settings" hidden>
+      <div class="pane-head">
+        <strong>Settings</strong>
+        <button type="button" class="pane-close" aria-label="Close">✕</button>
+      </div>
+      <div class="settings-shell">
+        <nav class="settings-rail" aria-label="Settings pages">
+          <button type="button" data-settings-page="appearance" aria-current="page">Appearance</button>
+          <button type="button" data-settings-page="pointer">Pointer</button>
+          <button type="button" data-settings-page="dock">Dock &amp; type</button>
+          <button type="button" data-settings-page="keyboard">Keyboard</button>
+        </nav>
+        <div class="settings-main">
+          <div class="settings-page" data-for-settings="appearance">
+            <span class="pane-label">THEME</span>
+            <div class="theme-grid-8" role="radiogroup" aria-label="Shell themes">
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="guava" aria-checked="false"><img src="assets/papers/guava.svg" alt=""><span>Guava</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="porcelain" aria-checked="false"><img src="assets/papers/porcelain.svg" alt=""><span>Porcelain</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="iris" aria-checked="false"><img src="assets/papers/iris.svg" alt=""><span>Electric Iris</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="obsidian" aria-checked="false"><img src="assets/papers/obsidian.svg" alt=""><span>Obsidian</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="solar-spray" aria-checked="false"><img src="assets/papers/solar-spray.webp" alt=""><span>Solar Spray</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="neon-concrete" aria-checked="false"><img src="assets/papers/neon-concrete.webp" alt=""><span>Neon Concrete</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="vellum-cream" aria-checked="false"><img src="assets/papers/vellum-cream.webp" alt=""><span>Vellum Cream</span></button>
+              <button type="button" class="theme-swatch" role="radio" data-pick-paper="slate-chalk" aria-checked="false"><img src="assets/papers/slate-chalk.webp" alt=""><span>Slate Chalk</span></button>
+            </div>
+            <div class="settings-row-split">
+              <span class="row-name">Motion</span>
+              <div class="seg-3" role="radiogroup" aria-label="Motion">
+                <button type="button" role="radio" data-pick-motion="fluid" aria-checked="true">Fluid</button>
+                <button type="button" role="radio" data-pick-motion="reduced" aria-checked="false">Reduced</button>
+                <button type="button" role="radio" data-pick-motion="still" aria-checked="false">Still</button>
+              </div>
+            </div>
+            <span class="pane-label">THEME STUDIO</span>
+            <p class="settings-note">Start from one of Shell’s six live GPU presets (applies custom palette &amp; shader atmosphere).</p>
+            <div class="studio-grid" role="radiogroup" aria-label="Theme Studio presets">
+              <button type="button" class="studio-btn" role="radio" data-pick-studio="bioluminescent-reef" aria-checked="false">Bioluminescent Reef</button>
+              <button type="button" class="studio-btn" role="radio" data-pick-studio="cyber-sakura" aria-checked="false">Cyber Sakura</button>
+              <button type="button" class="studio-btn" role="radio" data-pick-studio="kyoto-ink" aria-checked="false">Kyoto Ink</button>
+              <button type="button" class="studio-btn" role="radio" data-pick-studio="solaris-gold" aria-checked="false">Solaris Gold</button>
+              <button type="button" class="studio-btn" role="radio" data-pick-studio="brutalist-vermilion" aria-checked="false">Brutalist Vermilion</button>
+              <button type="button" class="studio-btn" role="radio" data-pick-studio="arctic-glass" aria-checked="false">Arctic Glass</button>
+            </div>
+          </div>
+          <div class="settings-page" data-for-settings="pointer" hidden>
+            <span class="pane-label">SHELL POINTER STYLE</span>
+            <p class="settings-note">Drawn in the active theme’s surface, ink and accent — try moving across the desktop.</p>
+            <div class="studio-grid" role="radiogroup" aria-label="Cursor style">
+              <button type="button" class="studio-btn" role="radio" data-pick-cursor="contour" aria-checked="true">Contour</button>
+              <button type="button" class="studio-btn" role="radio" data-pick-cursor="pebble" aria-checked="false">Pebble</button>
+              <button type="button" class="studio-btn" role="radio" data-pick-cursor="needle" aria-checked="false">Needle</button>
+              <button type="button" class="studio-btn" role="radio" data-pick-cursor="halo" aria-checked="false">Halo</button>
+              <button type="button" class="studio-btn" role="radio" data-pick-cursor="system" aria-checked="false">System</button>
+            </div>
+          </div>
+          <div class="settings-page" data-for-settings="dock" hidden>
+            <span class="pane-label">ACTIVE TYPE FAMILY</span>
+            <div class="type-card">
+              <div><small>Display</small><strong data-font-display>Red Hat Display</strong></div>
+              <div><small>Interface</small><strong data-font-sans>Commissioner</strong></div>
+              <div><small>Mono</small><strong data-font-mono>Reddit Mono</strong></div>
+            </div>
+            <div class="settings-toggle-row">
+              <div><b>Ambient desktop clock</b><span>Show large display time on empty workspaces</span></div>
+              <button type="button" class="switch-btn" data-toggle-ambient aria-pressed="true"></button>
+            </div>
+            <div class="settings-toggle-row">
+              <div><b>MINITRON balloons</b><span>Let MINITRON announce desktop tips over the dock</span></div>
+              <button type="button" class="switch-btn" data-toggle-balloons aria-pressed="true"></button>
+            </div>
+          </div>
+          <div class="settings-page" data-for-settings="keyboard" hidden>
+            <span class="pane-label">SHORTCUTS IN THIS PREVIEW</span>
+            <div class="keys-list">
+              <div class="key-row"><span>Open Command Palette</span><kbd class="kbd-chip">/</kbd></div>
+              <div class="key-row"><span>Switch Workspace 1–4</span><kbd class="kbd-chip">Alt + 1…4</kbd></div>
+              <div class="key-row"><span>Open Shell Settings</span><kbd class="kbd-chip">Alt + ,</kbd></div>
+              <div class="key-row"><span>Open CLI Terminal</span><kbd class="kbd-chip">Alt + Enter</kbd></div>
+              <div class="key-row"><span>Close pane or focused window</span><kbd class="kbd-chip">Esc</kbd></div>
+            </div>
+          </div>
+          <p class="settings-foot">Changes apply at once, checked before they’re kept</p>
+        </div>
+      </div>
+    </div>
+    <div class="shell-pane pane-audio-box" data-pane="audio" hidden>
+      <div class="pane-head">
+        <strong>Sound &amp; Media</strong>
+        <button type="button" class="pane-close" aria-label="Close">✕</button>
+      </div>
+      <div class="audio-media-row">
+        <div class="audio-track">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <b data-media-title>Still Waves (Demo)</b>
+            <small data-media-state>Paused · Vitrola</small>
+          </div>
+        </div>
+        <button type="button" class="media-play-btn" data-media-toggle>Play</button>
+      </div>
+      <div class="hairline" aria-hidden="true"></div>
+      <span class="pane-label">OUTPUT VOLUME</span>
+      <div class="vol-row">
+        <button type="button" class="vol-mute-btn" data-mute-btn aria-label="Toggle mute">
+          <svg viewBox="0 0 17 17" fill="none"><path d="M10.625 6.375a3 3 0 0 1 0 4.25M12.042 4.958a5 5 0 0 1 0 7.084M2.833 7.083v2.834h2.834L8.5 12.75v-8.5L5.667 7.083H2.833Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <input type="range" min="0" max="100" value="64" class="vol-slider" data-vol-slider aria-label="Output volume">
+        <span class="vol-pct" data-vol-pct>64%</span>
+      </div>
+      <span class="pane-label">OUTPUT DEVICES</span>
+      <div class="audio-devs">
+        <button type="button" class="pop-row" data-pick-sink="Built-in Analog Stereo" aria-selected="true"><span>Built-in Analog Stereo</span><small>PipeWire</small></button>
+        <button type="button" class="pop-row" data-pick-sink="HDMI / DisplayPort" aria-selected="false"><span>HDMI / DisplayPort</span><small>Monitor</small></button>
+      </div>
+    </div>
+    <div class="shell-pane pane-vitals-box" data-pane="vitals" hidden>
+      <div class="pane-head">
+        <div><strong>System</strong><small>Live readings</small></div>
+        <button type="button" class="pane-close" aria-label="Close">✕</button>
+      </div>
+      <div class="vitals-grid">
+        <div class="vital-card"><small>GPU Shader</small><strong data-stat-fps>60 fps</strong><span data-stat-ms>16.6 ms / frame</span></div>
+        <div class="vital-card"><small>Theme Engine</small><strong data-stat-shader>waves.glsl</strong><span data-stat-family>Waves</span></div>
+        <div class="vital-card"><small>CPU Load</small><strong>8%</strong><span>Smithay · idle</span></div>
+        <div class="vital-card"><small>Memory</small><strong>1.4 GiB</strong><span>of 32 GiB</span></div>
+      </div>
+    </div>
+    <div class="shell-pane pane-cal-box" data-pane="calendar" hidden>
+      <div class="pane-head">
+        <div><strong data-cal-month>Calendar</strong><small>Gregorian</small></div>
+        <button type="button" class="pane-close" aria-label="Close">✕</button>
+      </div>
+      <div class="pane-cal-grid" data-cal-grid></div>
+    </div>
+    <div class="shell-pane pane-power-box" data-pane="power" hidden>
+      <div class="pane-head">
+        <strong>Leave</strong>
+        <button type="button" class="pane-close" aria-label="Close">✕</button>
+      </div>
+      <div class="leave-list">
+        <button type="button" class="pop-row" data-lock-btn><span>Lock screen</span><small>greetd</small></button>
+        <button type="button" class="pop-row" data-launch-pane="control"><span>Control center</span><small>Quick tiles</small></button>
+        <button type="button" class="pop-row" data-launch-pane="settings"><span>Shell Settings</span><small>Themes &amp; pointer</small></button>
+        <a class="pop-row" href="https://postlinux.org" target="_blank" rel="noopener noreferrer"><span>postlinux.org ↗</span><small>About Post Linux</small></a>
+      </div>
+    </div>
+    <!-- Right-click context pane ("The dock's hands") -->
+    <div class="dock-context" data-dock-context hidden role="menu"></div>
+  </div>
+  <!-- Unified Chromeless Dock (exact current Monolito Shell layout) -->
+  <div class="desktop-dock-zone">
+    <div class="dock-balloon" data-balloon hidden>
+      <span class="balloon-dot" aria-hidden="true"></span>
+      <span data-balloon-text>Welcome to Monolito Shell · try all 8 themes in Control center</span>
+    </div>
+    <div class="dock-row" role="toolbar" aria-label="Monolito Shell dock">
+      <!-- Head: Obelisk, Search, Board (λ) -->
+      <button type="button" class="dock-btn" data-open-pane="apps" data-ctx="apps" aria-label="Apps">
+        <span class="dock-tip">Monolito</span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L9 6.5L7.5 21.5H16.5L15 6.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="dock-btn" data-open-pane="search" data-ctx="search" aria-label="Search">
+        <span class="dock-tip">Search · /</span>
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="m20.5 20.5-4.1-4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="dock-hover-wrap">
+        <div class="hover-card" aria-hidden="true">
+          <span class="hc-kicker">BOARD · λ</span>
+          <b>Sugar Syntax</b>
+          <small>Arrows · SABOR Form · λ Reduce</small>
+        </div>
+        <button type="button" class="dock-btn" data-open-window="board" data-ctx="board" aria-label="Board">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4.2C8.8 4.2 9.9 5.6 11.4 9.2L16.3 19.2C16.9 20.3 17.7 20.5 18.8 20.0M11.6 10.6L6.0 20.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <span class="dock-div" aria-hidden="true"></span>
+      <!-- Workspaces slice (abstract geometric sigils + plus) -->
+      <div class="dock-workspaces" data-workspaces role="group" aria-label="Workspaces">
+        <button type="button" class="dock-btn ws-btn" data-ws-pick="1" data-active="true" aria-label="Workspace 1">
+          <span class="dock-tip">Workspace 1</span>
+          <svg class="ws-sigil" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/><circle cx="12" cy="12" r="2" fill="currentColor" opacity=".75"/></svg>
+        </button>
+        <button type="button" class="dock-btn ws-add" data-ws-add aria-label="New workspace" title="New workspace">
+          <span class="dock-tip">New workspace</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <span class="dock-div" aria-hidden="true"></span>
+      <!-- Pinned lean tools: CLI, Money, Notes -->
+      <button type="button" class="dock-btn" data-open-window="cli" data-ctx="cli" aria-label="CLI">
+        <span class="dock-tip">CLI</span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="m7 11 2-2-2-2M11 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect width="18" height="18" x="3" y="3" rx="2" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <div class="dock-hover-wrap">
+        <div class="hover-card" aria-hidden="true">
+          <span class="hc-kicker">MONEY GLANCE</span>
+          <b>$2,480.00 safe</b>
+          <small>+14% this month · Demo ledger</small>
+        </div>
+        <button type="button" class="dock-btn" data-open-window="money" data-ctx="money" aria-label="Money">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <button type="button" class="dock-btn" data-open-window="notes" data-ctx="notes" aria-label="Notes">
+        <span class="dock-tip">Notes</span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <span class="dock-div" aria-hidden="true"></span>
+      <!-- MINITRON (living pyramid symbol) -->
+      <div class="dock-hover-wrap">
+        <div class="hover-card" aria-hidden="true">
+          <span class="hc-kicker">MINITRON · QUOTA</span>
+          <b>All models quiet</b>
+          <small>OpenRouter · 18% weekly budget</small>
+        </div>
+        <button type="button" class="dock-btn dock-minitron" data-open-pane="control" aria-label="MINITRON &amp; Control center">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2.5 16.88a1 1 0 0 1-.32-1.43l9-13.02a1 1 0 0 1 1.64 0l9 13.01a1 1 0 0 1-.32 1.44l-8.51 4.86a2 2 0 0 1-1.98 0Z" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2v20" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <span class="dock-div" aria-hidden="true"></span>
+      <!-- Input Mode Nexus (with hover tray) & Sound & Media -->
+      <div class="dock-hover-wrap input-nexus-wrap">
+        <div class="input-tray" role="radiogroup" aria-label="Switch input mode">
+          <button type="button" role="radio" data-pick-input="pointer" aria-checked="true" title="Pointer mode">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" role="radio" data-pick-input="keyboard" aria-checked="false" title="Keyboard mode">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="20" height="16" x="2" y="4" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" role="radio" data-pick-input="gamepad" aria-checked="false" title="Gamepad mode">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.42.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5Z" stroke="currentColor" stroke-width="1.6"/><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <button type="button" class="dock-btn dock-small" data-cycle-input aria-label="Input mode">
+          <svg class="mode-svg" data-mode-icon="pointer" viewBox="0 0 24 24" fill="none"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="mode-svg" data-mode-icon="keyboard" viewBox="0 0 24 24" fill="none" hidden><rect width="20" height="16" x="2" y="4" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 16h10M6 8h.01M10 8h.01M14 8h.01M18 8h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="mode-svg" data-mode-icon="gamepad" viewBox="0 0 24 24" fill="none" hidden><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.42.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5Z" stroke="currentColor" stroke-width="1.6"/><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button type="button" class="dock-btn dock-small" data-open-pane="audio" aria-label="Sound &amp; Media">
+        <span class="dock-tip">Sound &amp; Media</span>
+        <svg viewBox="0 0 17 17" fill="none"><path d="M10.625 6.375a3 3 0 0 1 0 4.25M12.042 4.958a5 5 0 0 1 0 7.084M2.833 7.083v2.834h2.834L8.5 12.75v-8.5L5.667 7.083H2.833Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="dock-div" aria-hidden="true"></span>
+      <!-- Vitals, Network (+VPN dot), Clock, Power -->
+      <div class="dock-hover-wrap">
+        <div class="hover-card" aria-hidden="true">
+          <span class="hc-kicker">VITALS</span>
+          <b data-hover-fps>60 fps · 16.6 ms</b>
+          <small>CPU 8% · RAM 1.4 GiB</small>
+        </div>
+        <button type="button" class="dock-btn dock-small" data-open-pane="vitals" aria-label="System vitals">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="dock-hover-wrap">
+        <div class="hover-card" aria-hidden="true">
+          <span class="hc-kicker">NETWORK · ANTENNA</span>
+          <b>Monolito Mesh</b>
+          <small>Tailscale · Mullvad ready</small>
+        </div>
+        <button type="button" class="dock-btn dock-small dock-net" data-open-pane="control" aria-label="Network &amp; Control center">
+          <svg viewBox="0 0 17 17" fill="none"><path d="M2.125 6.375a9.9 9.9 0 0 1 12.75 0M4.25 9.208a6.4 6.4 0 0 1 8.5 0M6.375 12.042a3.1 3.1 0 0 1 4.25 0M8.5 14.167h.007" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <i class="vpn-dot" aria-hidden="true"></i>
+        </button>
+      </div>
+      <button type="button" class="dock-clock" data-open-pane="calendar" data-clock aria-label="Calendar">13:17</button>
+      <button type="button" class="dock-btn dock-small" data-open-pane="power" aria-label="Leave">
+        <span class="dock-tip">Leave</span>
+        <svg viewBox="0 0 18 18" fill="none"><path d="M9 1.5v6.75M13.35 4.425a6.15 6.15 0 1 1-8.7 0" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+  <div class="shell-osd" data-osd hidden role="status" aria-live="polite"></div>
+</body>
+</html>
